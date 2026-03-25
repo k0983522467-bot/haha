@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人履歷 - 亞洲大學 AU114022011</title>
+    <style>
+        /* CSS 樣式設定 */
+        :root {
+            --primary-color: #0056b3;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* 照片樣式設定 */
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover; /* 確保照片不變形 */
+            border: 3px solid var(--primary-color);
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 { margin: 10px 0 5px 0; color: var(--primary-color); }
+        .student-info { color: #666; font-size: 1.1em; margin: 5px 0; }
+
+        section { margin-bottom: 25px; }
+        h2 {
+            border-left: 5px solid var(--primary-color);
+            padding-left: 10px;
+            color: var(--primary-color);
+            font-size: 1.4em;
+        }
+
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+
+        .btn-print {
+            display: block;
+            width: 150px;
+            margin: 20px auto;
+            padding: 10px;
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+        }
+
+        @media print {
+            .btn-print { display: none; }
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; width: 100%; max-width: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <!-- 插入照片，檔名需設為 profile.jpg 或自行修改 -->
+            <img src="profile.jpg" alt="個人照" class="profile-photo">
+            
+            <h1 id="userName">您的姓名</h1>
+            <p class="student-info">亞洲大學 | 學號：AU114022011</p>
+            <p>Email: example@asia.edu.tw | 電話: 0912-345-678</p>
+        </header>
+
+        <section>
+            <h2>教育背景</h2>
+            <ul>
+                <li><strong>亞洲大學 (Asia University)</strong> - 在學中<br>
+                主修學系：請填寫您的系所</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>專業技能</h2>
+            <ul id="skillList">
+                <li>程式語言：HTML, CSS, JavaScript (基礎)</li>
+                <li>軟體工具：Microsoft Office, VS Code</li>
+                <li>語言能力：中文 (母語)、英文 (程度)</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>個人優勢與自傳</h2>
+            <p>
+                目前就讀於亞洲大學，具備良好的學習態度與團隊協作能力。
+                在校期間積極參與課程實作，致力於將學術理論應用於解決實際問題。
+                （此處可根據您的應徵職位進行調整修改）。
+            </p>
+        </section>
+
+        <button class="btn-print" onclick="window.print()">列印 / 存成 PDF</button>
+    </div>
+
+    <script>
+        // 點擊姓名可以進行修改
+        document.getElementById('userName').addEventListener('click', function() {
+            const newName = prompt('請輸入您的姓名：', this.innerText);
+            if (newName) {
+                this.innerText = newName;
+            }
+        });
+
+        console.log("履歷載入成功。學號確認：AU114022011");
+    </script>
+</body>
+</html>
